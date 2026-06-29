@@ -1,0 +1,5 @@
+interface:
+  display_name: "XHS Markdown Cards"
+  short_description: "Turn Markdown drafts into 小红书 card PNG/PDF assets."
+  brand_color: "#0B6EA8"
+  default_prompt: "Use $xhs-markdown-cards to convert this Markdown draft into 小红书 PNG/PDF card assets with QA."

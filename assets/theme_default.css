@@ -1,0 +1,210 @@
+:root {
+  --ink: #09243f;
+  --muted: #607086;
+  --blue: #0b6ea8;
+  --teal: #2aa999;
+  --gold: #e4a322;
+  --line: #cfe2ef;
+  --card: rgba(255, 255, 255, 0.88);
+  --soft: #eef7fb;
+  --warn: #fff6df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #edf4f8;
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.slide {
+  width: 1080px;
+  height: 1440px;
+  position: relative;
+  overflow: hidden;
+  padding: 78px 88px 64px;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(42, 169, 153, 0.16), transparent 35%),
+    linear-gradient(135deg, #f8fcff 0%, #eef8fb 64%, #fffaf0 100%);
+}
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  background: linear-gradient(90deg, #0b6ea8, #2aa999, #e4a322);
+}
+
+.kicker {
+  display: inline-block;
+  padding: 9px 17px;
+  border-radius: 8px;
+  color: var(--blue);
+  background: #eaf5fc;
+  border: 1px solid #b9d8ee;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 22px 0 18px;
+  font-size: 48px;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: var(--ink);
+  font-weight: 900;
+}
+
+h2 {
+  margin: 20px 0 12px;
+  font-size: 31px;
+  line-height: 1.2;
+  color: #075a94;
+  font-weight: 900;
+}
+
+h3 {
+  margin: 18px 0 10px;
+  font-size: 26px;
+  line-height: 1.25;
+  color: #075a94;
+  font-weight: 850;
+}
+
+p, li {
+  font-size: 24px;
+  line-height: 1.48;
+  font-weight: 650;
+}
+
+ul, ol {
+  margin: 10px 0 14px;
+  padding-left: 30px;
+}
+
+.content {
+  height: calc(100% - 82px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card,
+blockquote,
+.formula-card,
+.citation-card,
+pre {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 18px 22px;
+  box-shadow: 0 8px 20px rgba(15, 64, 95, 0.06);
+}
+
+blockquote {
+  margin: 16px 0;
+  border-left: 6px solid var(--blue);
+  background: #eef8ff;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+.formula-card {
+  margin: 14px 0;
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.formula-card mjx-container {
+  font-size: 115% !important;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+img {
+  display: block;
+  max-width: 92%;
+  max-height: 520px;
+  margin: 14px auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 20px;
+  background: rgba(255,255,255,0.78);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #d4e5ef;
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+th {
+  background: #eaf5fc;
+}
+
+.citation-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.citation-card {
+  padding: 13px 16px;
+}
+
+.citation-key {
+  color: var(--blue);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.citation-title {
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.citation-meta,
+.citation-url {
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  position: absolute;
+  left: 88px;
+  right: 88px;
+  bottom: 38px;
+  padding-top: 14px;
+  border-top: 1px solid #d7e6ee;
+  color: #7a8a9c;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.hl {
+  background: #fff0bf;
+  border-radius: 5px;
+  padding: 0 5px;
+  font-weight: 900;
+}
