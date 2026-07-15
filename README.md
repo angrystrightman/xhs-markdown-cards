@@ -17,6 +17,8 @@ Many Markdown-to-image workflows fail in predictable ways:
 
 This skill prefers deterministic HTML/CSS/browser rendering so that outputs can be inspected, debugged, and regenerated consistently.
 
+The current workflow also emphasizes continuous reader-friendly pagination: a new heading does not automatically require a new card, references are usually given a readable final card, and thin pages should be merged when the next block is semantically connected.
+
 ## What It Produces
 
 By default, the renderer writes these files under the chosen output directory:
@@ -87,6 +89,8 @@ python .\scripts\render_xhs_cards.py `
 3. **Explicit pagination**  
    Use `---` page breaks. Keep each semantic block together: heading plus body, formula plus explanation, image plus caption, table plus notes.
 
+   Before final pagination, read `references/continuous-layout.md` and check whether related blocks should flow onto the same card.
+
 4. **Render**  
    Generate HTML/CSS, PNG, PDF, contact sheet, and QA report.
 
@@ -102,8 +106,10 @@ python .\scripts\render_xhs_cards.py `
 - Prefer merging thin pages when the content is continuous.
 - Split dense pages only at semantic boundaries.
 - Do not leave a subsection title stranded at the bottom of a page.
+- Do not start a new card only because the next block is a `##` heading.
 - Do not separate a formula from its plain-language reading.
 - Do not separate an image from its caption or explanation.
+- Use a dedicated reference card by default when references would otherwise be cramped or visually noisy.
 
 ## Visual Rules
 
@@ -113,6 +119,7 @@ python .\scripts\render_xhs_cards.py `
 - Use two-column layouts only for short, parallel content.
 - Use highlights sparingly for achievements, benefits, or key conclusions.
 - Keep footers weak and unobtrusive.
+- Style inline technical tokens as subtle tags when default monospace would make the prose look raw.
 
 ## Formula and Reference Rules
 
@@ -121,6 +128,7 @@ python .\scripts\render_xhs_cards.py `
 - Tune long formulas per page instead of shrinking every formula globally.
 - Convert BibTeX or link lists into citation cards when possible.
 - Reference pages may use smaller text, but they must remain readable.
+- Public cards should not expose citation navigation residue such as `<a id="ref-1"></a>` or `[[1]](#ref-1)`.
 
 ## QA Gate
 
@@ -141,6 +149,7 @@ agents/openai.yaml
 assets/theme_default.css
 references/workflow.md
 references/visual-patterns.md
+references/continuous-layout.md
 scripts/render_xhs_cards.py
 ```
 

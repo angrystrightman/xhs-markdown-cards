@@ -52,7 +52,7 @@ body {
 
 h1 {
   margin: 22px 0 18px;
-  font-size: 48px;
+  font-size: 44px;
   line-height: 1.12;
   letter-spacing: 0;
   color: var(--ink);
@@ -61,7 +61,7 @@ h1 {
 
 h2 {
   margin: 20px 0 12px;
-  font-size: 31px;
+  font-size: 29px;
   line-height: 1.2;
   color: #075a94;
   font-weight: 900;
@@ -69,16 +69,16 @@ h2 {
 
 h3 {
   margin: 18px 0 10px;
-  font-size: 26px;
+  font-size: 24px;
   line-height: 1.25;
   color: #075a94;
   font-weight: 850;
 }
 
 p, li {
-  font-size: 24px;
-  line-height: 1.48;
-  font-weight: 650;
+  font-size: 22px;
+  line-height: 1.52;
+  font-weight: 500;
 }
 
 ul, ol {
@@ -86,7 +86,7 @@ ul, ol {
   padding-left: 30px;
 }
 
-.content {
+main.content {
   height: calc(100% - 82px);
   display: flex;
   flex-direction: column;
@@ -128,14 +128,14 @@ blockquote p {
 pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-size: 18px;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 1.28;
 }
 
 img {
   display: block;
   max-width: 92%;
-  max-height: 520px;
+  max-height: 420px;
   margin: 14px auto;
   object-fit: contain;
   border-radius: 8px;
@@ -207,4 +207,38 @@ th {
   border-radius: 5px;
   padding: 0 5px;
   font-weight: 900;
+}
+
+p code,
+li code {
+  font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  font-size: 0.92em;
+  font-weight: 800;
+  color: #7a4b20;
+  background: #fff2df;
+  border: 1px solid #efd9bd;
+  border-radius: 6px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.references-continuation h2 {
+  display: none;
+}
+
+.slide.references .content-inner {
+  font-size: 19px;
+}
+
+.slide.references p {
+  margin: 0 0 15px;
+  font-size: 19px;
+  line-height: 1.42;
+  font-weight: 500;
+  text-indent: 0;
+}
+
+.slide.references h1 {
+  font-size: 42px;
+  margin-bottom: 24px;
 }

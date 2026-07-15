@@ -48,11 +48,54 @@ def split_explicit_pages(text: str) -> list[str]:
     return parts
 
 
+def split_references_page(pages: list[str]) -> list[str]:
+    """Move references to a dedicated readable card when attached to body text."""
+    result: list[str] = []
+    reference_heading = re.compile(r"(?im)^\s{0,3}#{1,6}\s*(?:参考文献|references?)\s*$")
+    for page in pages:
+        match = reference_heading.search(page)
+        if match and match.start() > 0:
+            before = page[:match.start()].strip()
+            after = page[match.start():].strip()
+            if before:
+                result.append(before)
+            if after:
+                result.append(after)
+        else:
+            result.append(page)
+    return result
+
+
+def split_code_block_pages(pages: list[str]) -> list[str]:
+    """Keep long titled algorithm or pseudocode blocks from clipping at page bottom."""
+    result: list[str] = []
+    heading = re.compile(r"(?im)^\s{0,3}#{2,4}\s+[^\n]*(?:算法|algorithm|伪代码)[^\n]*$")
+    fenced = re.compile(r"(?s)^```[^\n]*\n.*?^```\s*$", re.M)
+    for page in pages:
+        match = heading.search(page)
+        code = fenced.search(page, match.end() if match else 0)
+        if match and code and len(page) > 1800:
+            before = page[:match.start()].strip()
+            block = page[match.start():code.end()].strip()
+            after = page[code.end():].strip()
+            parent = re.search(r"(?im)^\s{0,3}#\s+(.+)$", page)
+            if before:
+                result.append(before)
+            result.append(block)
+            if after:
+                if parent:
+                    after = f"# {parent.group(1).strip()}（续）\n\n{after}"
+                result.append(after)
+        else:
+            result.append(page)
+    return result
+
+
 def auto_paginate(text: str, max_pages: int) -> list[str]:
     text = strip_frontmatter(text).strip()
     explicit = split_explicit_pages(text)
     if len(explicit) > 1:
-        return explicit
+        return split_code_block_pages(split_references_page(explicit))
 
     lines = text.splitlines()
     h1 = []
@@ -88,15 +131,21 @@ def auto_paginate(text: str, max_pages: int) -> list[str]:
         if chunk:
             pages.append("\n\n".join(chunk))
 
+    pages = split_code_block_pages(split_references_page(pages))
     if len(pages) <= max_pages:
         return pages
     return pages
 
 
+
 def md_inline(text: str) -> str:
+    # Citation anchors are navigation plumbing, not reader-facing content.
+    text = re.sub(r"<a\s+id\s*=\s*[\"']ref-[^\"']+[\"']\s*>\s*</a>", "", text, flags=re.I)
+    text = re.sub(r"\[\[?(\d+)\]?\]\(#ref-\d+\)", r"[\1]", text, flags=re.I)
     escaped = html.escape(text)
     escaped = re.sub(r"`([^`]+)`", r'<code>\1</code>', escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r'<strong>\1</strong>', escaped)
+    escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r'<em>\1</em>', escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', escaped)
     return escaped
 
@@ -173,7 +222,7 @@ def render_blocks(markdown: str, base_dir: Path) -> tuple[str, str]:
     title_consumed = False
 
     while i < len(lines):
-        line = lines[i]
+        line = lines[i].lstrip("\ufeff") if i == 0 else lines[i]
         stripped = line.strip()
         if not stripped:
             i += 1
@@ -194,10 +243,11 @@ def render_blocks(markdown: str, base_dir: Path) -> tuple[str, str]:
                 blocks.append(f"<pre>{html.escape(code)}</pre>")
             continue
 
-        if stripped == "$$":
+        if stripped in {"$$", "$$$"}:
+            delimiter = stripped
             i += 1
             buf = []
-            while i < len(lines) and lines[i].strip() != "$$":
+            while i < len(lines) and lines[i].strip() != delimiter:
                 buf.append(lines[i])
                 i += 1
             i += 1
@@ -271,12 +321,11 @@ def load_theme() -> str:
 
 def build_page_html(page_md: str, index: int, footer: str, base_dir: Path) -> tuple[str, str]:
     title, body = render_blocks(page_md, base_dir)
-    role = "cover" if index == 1 else ("references" if re.search(r"参考|reference|citation", title, re.I) else "content")
+    role = "cover" if index == 1 else ("references" if re.search(r"参考|reference|citation", title, re.I) else "article")
     html_page = f"""
 <section class="slide {role} page-{index:02d}" id="page-{index:02d}">
   <div class="topbar"></div>
   <header>
-    <div class="kicker">XHS Markdown Cards</div>
     <h1>{md_inline(title)}</h1>
   </header>
   <main class="content">
@@ -298,7 +347,7 @@ def build_html(page_html: list[str], css_name: str) -> str:
   <link rel="stylesheet" href="{css_name}">
   <script>
     window.MathJax = {{
-      tex: {{inlineMath: [['$', '$']], displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']]}},
+      tex: {{inlineMath: [['$', '$'], ['\\\\(', '\\\\)']], displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']]}},
       svg: {{fontCache: 'none'}}
     }};
   </script>

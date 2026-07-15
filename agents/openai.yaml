@@ -1,5 +1,5 @@
-interface:
+锘縤nterface:
   display_name: "XHS Markdown Cards"
-  short_description: "Turn Markdown drafts into 小红书 card PNG/PDF assets."
+  short_description: "Markdown to XHS cards with continuous pagination."
   brand_color: "#0B6EA8"
-  default_prompt: "Use $xhs-markdown-cards to convert this Markdown draft into 小红书 PNG/PDF card assets with QA."
+  default_prompt: "Use $xhs-markdown-cards to convert this Markdown draft into Xiaohongshu card images with continuous pagination, PNG/PDF export, contact sheet, and visual QA."
